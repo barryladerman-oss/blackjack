@@ -20,8 +20,14 @@ const toJson = async (response) => {
  * @param {Object} options - fetch options
  * @returns {Promise<Object>} Parsed JSON response
  */
+// Prefix API calls with the path the page was served from (e.g. "/blackjack" behind the Apache proxy).
+const getBasePath = () => {
+    const path = window.location.pathname;
+    return path.substring(0, path.lastIndexOf("/"));
+};
+
 const apiFetch = async (path, options) => {
-    const fullUrl = `${window.location.origin}${path}`;
+    const fullUrl = `${window.location.origin}${getBasePath()}${path}`;
     console.log("apiFetch - URL:", fullUrl, "options:", options);
     const response = await fetch(fullUrl, options);
     console.log("apiFetch - response status:", response.status, response.statusText);

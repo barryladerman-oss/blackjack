@@ -16,6 +16,10 @@ See the [Android Client README](android-client/README.md) for setup and installa
 mvn spring-boot:run
 ```
 
+On Windows, `start-server.bat` performs the same startup and uses the in-memory
+H2 database unless `BLACKJACK_DATABASE_MODE` is set. It also reports when port
+8080 is already in use instead of launching a duplicate server.
+
 Default base URL: `http://localhost:8080`
 
 ## Database Access
